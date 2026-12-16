@@ -189,6 +189,21 @@ See Foundry documentation:
 * **[Tool catalog](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** — all available tools and agent capabilities.
 * **[SDK samples folder][samples]** — fully runnable Python code for synchronous and asynchronous clients covering all operations below.
 
+`project_client.agents.get(...)` and `project_client.agents.list()` return the same agent model.
+When an agent's registered edge target is visible to the caller, `agent.target.id` identifies it
+within the project. For a cloud agent, or when no target is returned, `agent.target` is `None`.
+Neither read requires target coordinates:
+
+```python
+for agent in project_client.agents.list():
+    print(agent.name)
+    if agent.target is not None:
+        print(f"  Registered target ID: {agent.target.id}")
+```
+
+The ID is a read-only reference, not a credential or a replacement for the `EdgeAgentTarget`
+passed to `agents.create_version` when creating an edge version. Cloud agent creation is unchanged.
+
 ## Examples
 
 The table below lists the operation groups supported by the client library, with links to Foundry documentation and relevant [samples][samples] sub-folder. Additional documentation and samples may have been added after this package was released to cover the empty cells below.

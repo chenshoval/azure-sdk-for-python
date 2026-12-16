@@ -114,6 +114,7 @@
         "azure.ai.projects.models.AgentOptimizationUserConversationSimulationInlineDataSource": "Azure.AI.Projects.AgentOptimizationUserConversationSimulationInlineDataSource",
         "azure.ai.projects.models.AgentReference": "Azure.AI.Projects.AgentReference",
         "azure.ai.projects.models.AgentSessionResource": "Azure.AI.Projects.AgentSessionResource",
+        "azure.ai.projects.models.AgentTargetReference": "Azure.AI.Projects.AgentTargetReference",
         "azure.ai.projects.models.EvaluationTaxonomyInput": "Azure.AI.Projects.EvaluationTaxonomyInput",
         "azure.ai.projects.models.AgentTaxonomyInput": "Azure.AI.Projects.AgentTaxonomyInput",
         "azure.ai.projects.models.OptimizationContext": "Azure.AI.Projects.OptimizationContext",
@@ -1483,5 +1484,5 @@
         "azure.ai.projects.operations.SkillsOperations.delete_version": "Azure.AI.Projects.Skills.deleteSkillVersion",
         "azure.ai.projects.aio.operations.SkillsOperations.delete_version": "Azure.AI.Projects.Skills.deleteSkillVersion"
     },
-    "CrossLanguageVersion": "bfc5f1657290"
+    "CrossLanguageVersion": "2310d80818d3"
 }

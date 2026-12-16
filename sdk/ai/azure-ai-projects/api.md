@@ -405,8 +405,8 @@ namespace azure.ai.projects.aio.operations
                 definition: AgentDefinition, 
                 description: Optional[str] = ..., 
                 draft: Optional[bool] = ..., 
-                edge_target: Optional[EdgeAgentTarget] = ..., 
                 metadata: Optional[dict[str, str]] = ..., 
+                target: Optional[EdgeAgentTarget] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
@@ -417,7 +417,7 @@ namespace azure.ai.projects.aio.operations
                 body: JSON, 
                 *, 
                 content_type: str = "application/json", 
-                edge_target: Optional[EdgeAgentTarget] = ..., 
+                target: Optional[EdgeAgentTarget] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
@@ -428,7 +428,7 @@ namespace azure.ai.projects.aio.operations
                 body: IO[bytes], 
                 *, 
                 content_type: str = "application/json", 
-                edge_target: Optional[EdgeAgentTarget] = ..., 
+                target: Optional[EdgeAgentTarget] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
@@ -3807,6 +3807,7 @@ namespace azure.ai.projects.models
         object: Literal[AgentObjectType.AGENT]
         state: Union[str, AgentState]
         state_source: Optional[Union[str, AgentStateSource]]
+        target: Optional[AgentTargetReference]
         versions: AgentObjectVersions
 
         @overload
@@ -5623,6 +5624,10 @@ namespace azure.ai.projects.models
     class azure.ai.projects.models.AgentStateSource(str, Enum, metaclass=CaseInsensitiveEnumMeta):
         AGENT_BLUEPRINT = "agent_blueprint"
         AGENT_INSTANCE_IDENTITY = "agent_instance_identity"
+
+
+    class azure.ai.projects.models.AgentTargetReference(_Model):
+        id: str
 
 
     class azure.ai.projects.models.AgentTaxonomyInput(EvaluationTaxonomyInput, discriminator='agent'):
@@ -24804,8 +24809,8 @@ namespace azure.ai.projects.operations
                 definition: AgentDefinition, 
                 description: Optional[str] = ..., 
                 draft: Optional[bool] = ..., 
-                edge_target: Optional[EdgeAgentTarget] = ..., 
                 metadata: Optional[dict[str, str]] = ..., 
+                target: Optional[EdgeAgentTarget] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
@@ -24816,7 +24821,7 @@ namespace azure.ai.projects.operations
                 body: JSON, 
                 *, 
                 content_type: str = "application/json", 
-                edge_target: Optional[EdgeAgentTarget] = ..., 
+                target: Optional[EdgeAgentTarget] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
@@ -24827,7 +24832,7 @@ namespace azure.ai.projects.operations
                 body: IO[bytes], 
                 *, 
                 content_type: str = "application/json", 
-                edge_target: Optional[EdgeAgentTarget] = ..., 
+                target: Optional[EdgeAgentTarget] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 

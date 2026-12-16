@@ -5,7 +5,7 @@
 """
 DESCRIPTION:
     Create and invoke a managed edge prompt agent on an enabled subscription, then
-    create a second version without resending the cluster target.
+    read its target reference and create another version on the same target.
 
 USAGE:
     python sample_agent_edge_maf.py
@@ -52,8 +52,11 @@ def main() -> None:
         AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential) as project,
     ):
         print(f"Disposable agent: {name}. Keep this name for authorized operator cleanup.")
-        first = project.agents.create_version(agent_name=name, definition=definition, edge_target=target)
+        first = project.agents.create_version(agent_name=name, definition=definition, target=target)
         print(f"Created {first.name}, version {first.version}")
+        agent = project.agents.get(agent_name=name)
+        if agent.target is not None:
+            print(f"Registered target ID: {agent.target.id}")
         with project.get_openai_client() as openai:
             response = openai.responses.create(
                 input="What makes a lunar eclipse possible?",
@@ -65,8 +68,8 @@ def main() -> None:
             print(response.output_text)
 
         definition.instructions = "Answer questions in one sentence."
-        second = project.agents.create_version(agent_name=name, definition=definition)
-        print(f"Created version {second.version} using the existing target")
+        second = project.agents.create_version(agent_name=name, definition=definition, target=target)
+        print(f"Created version {second.version}")
 
 
 if __name__ == "__main__":

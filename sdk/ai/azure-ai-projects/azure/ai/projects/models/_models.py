@@ -1128,6 +1128,9 @@ class AgentDetails(_Model):  # pylint: disable=docstring-keyword-should-match-ke
     :vartype id: str
     :ivar name: The name of the agent. Required.
     :vartype name: str
+    :ivar target: The agent's bound edge target. Omitted for non-edge agents, agents without a
+     bound target, or when the target is not visible to the caller.
+    :vartype target: ~azure.ai.projects.models.AgentTargetReference
     :ivar state: The operational state of the agent. Controls whether the agent endpoint accepts or
      rejects requests. Required. Known values are: "enabled" and "disabled".
     :vartype state: str or ~azure.ai.projects.models.AgentState
@@ -1162,6 +1165,9 @@ class AgentDetails(_Model):  # pylint: disable=docstring-keyword-should-match-ke
     """The unique identifier of the agent. Required."""
     name: str = rest_field(visibility=["read", "create", "update", "delete", "query"])
     """The name of the agent. Required."""
+    target: Optional["_models.AgentTargetReference"] = rest_field(visibility=["read"])
+    """The agent's bound edge target. Omitted for non-edge agents, agents without a bound target, or
+     when the target is not visible to the caller."""
     state: Union[str, "_models.AgentState"] = rest_field(visibility=["read"])
     """The operational state of the agent. Controls whether the agent endpoint accepts or rejects
      requests. Required. Known values are: \"enabled\" and \"disabled\"."""
@@ -5496,6 +5502,19 @@ class AgentSessionResource(_Model):  # pylint: disable=docstring-keyword-should-
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
+
+
+class AgentTargetReference(_Model):
+    """A reference to a registered edge target visible to the caller in this project.
+
+    :ivar id: The stable identifier of the registered target. The identifier does not grant access
+     to the target. Required.
+    :vartype id: str
+    """
+
+    id: str = rest_field(visibility=["read"])
+    """The stable identifier of the registered target. The identifier does not grant access to the
+     target. Required."""
 
 
 class EvaluationTaxonomyInput(_Model):  # pylint: disable=docstring-keyword-should-match-keyword-only

@@ -134,9 +134,10 @@ def _has_header_case_insensitive(headers: Any, header_name: str) -> bool:
 
 
 class EdgeAgentTarget:
-    """Target for the first version of a managed edge prompt agent.
+    """Cluster coordinates for creating a version of a managed edge prompt agent.
 
-    Pass this to ``agents.create_version`` rather than including it in the agent definition.
+    Pass this as ``target`` on each ``agents.create_version`` call for an edge agent.
+    These values are request headers, not fields of the stored agent definition.
 
     :keyword cluster_base_url: Base URL of the edge cluster. Required.
     :paramtype cluster_base_url: str
@@ -158,7 +159,7 @@ class EdgeAgentTarget:
 
 def _edge_target_headers(target: EdgeAgentTarget, headers: Optional[Mapping[str, str]]) -> MutableMapping[str, str]:
     if not isinstance(target, EdgeAgentTarget):
-        raise TypeError("edge_target must be an EdgeAgentTarget.")
+        raise TypeError("target must be an EdgeAgentTarget.")
     merged = case_insensitive_dict(headers or {})
     for name, value in (
         ("x-ms-oai-backend-host", target.cluster_base_url),
