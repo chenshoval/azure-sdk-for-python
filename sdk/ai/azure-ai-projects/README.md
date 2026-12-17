@@ -189,20 +189,24 @@ See Foundry documentation:
 * **[Tool catalog](https://learn.microsoft.com/azure/foundry/agents/concepts/tool-catalog)** — all available tools and agent capabilities.
 * **[SDK samples folder][samples]** — fully runnable Python code for synchronous and asynchronous clients covering all operations below.
 
-`project_client.agents.get(...)` and `project_client.agents.list()` return the same agent model.
-When an agent's registered edge target is visible to the caller, `agent.target.id` identifies it
-within the project. For a cloud agent, or when no target is returned, `agent.target` is `None`.
-Neither read requires target coordinates:
+To create a managed edge prompt agent version, pass the full Azure Resource Manager resource ID
+of the Arc Agents and Tools extension as `target` on `project_client.agents.create_version(...)`. Supply the same
+ID on every new edge version. The Foundry account's managed identity needs access to the
+extension. The service resolves the cluster connection; callers do not supply a cluster URL,
+client ID, or tenant ID. Omit `target` when creating a cloud agent version.
+
+`project_client.agents.get(...)` and `project_client.agents.list()` return that same extension
+resource ID as `agent.target.id` when the target is visible. For a cloud agent, or when no
+target is returned, `agent.target` is `None`. Neither read requires a target:
 
 ```python
 for agent in project_client.agents.list():
     print(agent.name)
     if agent.target is not None:
-        print(f"  Registered target ID: {agent.target.id}")
+        print(f"  Arc extension resource ID: {agent.target.id}")
 ```
 
-The ID is a read-only reference, not a credential or a replacement for the `EdgeAgentTarget`
-passed to `agents.create_version` when creating an edge version. Cloud agent creation is unchanged.
+The returned reference is read-only. Knowing the resource ID does not grant access to the extension.
 
 ## Examples
 

@@ -650,6 +650,7 @@ class AgentsOperations:  # pylint: disable=docstring-missing-param,too-many-publ
         content_type: str = "application/json",
         metadata: Optional[dict[str, str]] = None,
         description: Optional[str] = None,
+        target: Optional[str] = None,
         blueprint_reference: Optional[_models.AgentBlueprintReference] = None,
         digital_worker_type: Optional[Union[str, _models.DigitalWorkerType]] = None,
         draft: Optional[bool] = None,
@@ -681,6 +682,10 @@ class AgentsOperations:  # pylint: disable=docstring-missing-param,too-many-publ
         :paramtype metadata: dict[str, str]
         :keyword description: A human-readable description of the agent. Default value is None.
         :paramtype description: str
+        :keyword target: The full Azure resource ID of the Kubernetes extension on the target
+         Arc-enabled cluster. Required for every edge_maf agent version and immutable for the agent.
+         Omit for all other agents. Default value is None.
+        :paramtype target: str
         :keyword blueprint_reference: The blueprint reference for the agent. Default value is None.
         :paramtype blueprint_reference: ~azure.ai.projects.models.AgentBlueprintReference
         :keyword digital_worker_type: (Preview) The type of digital worker (previously known as
@@ -755,6 +760,7 @@ class AgentsOperations:  # pylint: disable=docstring-missing-param,too-many-publ
         definition: _models.AgentDefinition = _Unset,
         metadata: Optional[dict[str, str]] = None,
         description: Optional[str] = None,
+        target: Optional[str] = None,
         blueprint_reference: Optional[_models.AgentBlueprintReference] = None,
         digital_worker_type: Optional[Union[str, _models.DigitalWorkerType]] = None,
         draft: Optional[bool] = None,
@@ -785,6 +791,10 @@ class AgentsOperations:  # pylint: disable=docstring-missing-param,too-many-publ
         :paramtype metadata: dict[str, str]
         :keyword description: A human-readable description of the agent. Default value is None.
         :paramtype description: str
+        :keyword target: The full Azure resource ID of the Kubernetes extension on the target
+         Arc-enabled cluster. Required for every edge_maf agent version and immutable for the agent.
+         Omit for all other agents. Default value is None.
+        :paramtype target: str
         :keyword blueprint_reference: The blueprint reference for the agent. Default value is None.
         :paramtype blueprint_reference: ~azure.ai.projects.models.AgentBlueprintReference
         :keyword digital_worker_type: (Preview) The type of digital worker (previously known as
@@ -822,6 +832,7 @@ class AgentsOperations:  # pylint: disable=docstring-missing-param,too-many-publ
                 "description": description,
                 "digital_worker_type": digital_worker_type,
                 "draft": draft,
+                "extension_id": target,
                 "metadata": metadata,
             }
             body = {k: v for k, v in body.items() if v is not None}

@@ -5505,16 +5505,16 @@ class AgentSessionResource(_Model):  # pylint: disable=docstring-keyword-should-
 
 
 class AgentTargetReference(_Model):
-    """A reference to a registered edge target visible to the caller in this project.
+    """A reference to the Azure Arc Kubernetes extension targeted by the agent.
 
-    :ivar id: The stable identifier of the registered target. The identifier does not grant access
-     to the target. Required.
+    :ivar id: The full Azure resource ID of the extension on the connected cluster. The ID does not
+     grant access to the extension. Required.
     :vartype id: str
     """
 
     id: str = rest_field(visibility=["read"])
-    """The stable identifier of the registered target. The identifier does not grant access to the
-     target. Required."""
+    """The full Azure resource ID of the extension on the connected cluster. The ID does not grant
+     access to the extension. Required."""
 
 
 class EvaluationTaxonomyInput(_Model):  # pylint: disable=docstring-keyword-should-match-keyword-only

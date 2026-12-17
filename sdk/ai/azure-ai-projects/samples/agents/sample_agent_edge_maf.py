@@ -13,8 +13,11 @@ USAGE:
     From the azure-ai-projects package directory, install the SDK and sample dependency:
         python -m pip install -e . python-dotenv
 
-    Set FOUNDRY_PROJECT_ENDPOINT, FOUNDRY_MODEL_NAME, EDGE_CLUSTER_BASE_URL,
-    EDGE_EXTENSION_CLIENT_ID and EDGE_EXTENSION_TENANT_ID for your project and cluster.
+    Set FOUNDRY_PROJECT_ENDPOINT, FOUNDRY_MODEL_NAME, and EDGE_EXTENSION_RESOURCE_ID.
+    EDGE_EXTENSION_RESOURCE_ID is the full Azure Resource Manager resource ID of the
+    Agents and Tools extension on your Arc-enabled Kubernetes cluster (for example,
+    a resource ID ending in /extensions/agents-and-tools). The Foundry account's
+    managed identity must have access to that extension.
     FOUNDRY_MODEL_NAME must name an existing cluster binding in the form
     <connection-name>/<model-name>, not a bare cloud deployment name.
 
@@ -29,7 +32,7 @@ from uuid import uuid4
 from dotenv import load_dotenv
 
 from azure.ai.projects import AIProjectClient
-from azure.ai.projects.models import EdgeAgentTarget, EdgeMafHarness, PromptAgentDefinition
+from azure.ai.projects.models import EdgeMafHarness, PromptAgentDefinition
 from azure.identity import DefaultAzureCredential
 
 
@@ -41,22 +44,18 @@ def main() -> None:
         instructions="Answer questions concisely.",
         harness=EdgeMafHarness(),
     )
-    target = EdgeAgentTarget(
-        cluster_base_url=os.environ["EDGE_CLUSTER_BASE_URL"],
-        extension_client_id=os.environ["EDGE_EXTENSION_CLIENT_ID"],
-        extension_tenant_id=os.environ["EDGE_EXTENSION_TENANT_ID"],
-    )
+    extension_id = os.environ["EDGE_EXTENSION_RESOURCE_ID"]
 
     with (
         DefaultAzureCredential() as credential,
         AIProjectClient(endpoint=os.environ["FOUNDRY_PROJECT_ENDPOINT"], credential=credential) as project,
     ):
         print(f"Disposable agent: {name}. Keep this name for authorized operator cleanup.")
-        first = project.agents.create_version(agent_name=name, definition=definition, target=target)
+        first = project.agents.create_version(agent_name=name, definition=definition, target=extension_id)
         print(f"Created {first.name}, version {first.version}")
         agent = project.agents.get(agent_name=name)
         if agent.target is not None:
-            print(f"Registered target ID: {agent.target.id}")
+            print(f"Arc extension resource ID: {agent.target.id}")
         with project.get_openai_client() as openai:
             response = openai.responses.create(
                 input="What makes a lunar eclipse possible?",
@@ -68,7 +67,7 @@ def main() -> None:
             print(response.output_text)
 
         definition.instructions = "Answer questions in one sentence."
-        second = project.agents.create_version(agent_name=name, definition=definition, target=target)
+        second = project.agents.create_version(agent_name=name, definition=definition, target=extension_id)
         print(f"Created version {second.version}")
 
 

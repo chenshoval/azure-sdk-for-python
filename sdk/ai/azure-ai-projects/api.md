@@ -406,7 +406,7 @@ namespace azure.ai.projects.aio.operations
                 description: Optional[str] = ..., 
                 draft: Optional[bool] = ..., 
                 metadata: Optional[dict[str, str]] = ..., 
-                target: Optional[EdgeAgentTarget] = ..., 
+                target: Optional[str] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
@@ -417,7 +417,6 @@ namespace azure.ai.projects.aio.operations
                 body: JSON, 
                 *, 
                 content_type: str = "application/json", 
-                target: Optional[EdgeAgentTarget] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
@@ -428,7 +427,6 @@ namespace azure.ai.projects.aio.operations
                 body: IO[bytes], 
                 *, 
                 content_type: str = "application/json", 
-                target: Optional[EdgeAgentTarget] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
@@ -8306,20 +8304,6 @@ namespace azure.ai.projects.models
 
         @overload
         def __init__(self, mapping: Mapping[str, Any]) -> None: ...
-
-
-    class azure.ai.projects.models.EdgeAgentTarget:
-        cluster_base_url: str
-        extension_client_id: str
-        extension_tenant_id: str
-
-        def __init__(
-                self, 
-                *, 
-                cluster_base_url: str, 
-                extension_client_id: str, 
-                extension_tenant_id: str
-            ) -> None: ...
 
 
     class azure.ai.projects.models.EdgeMafHarness(AgentHarness, discriminator='edge_maf'):
@@ -24810,7 +24794,7 @@ namespace azure.ai.projects.operations
                 description: Optional[str] = ..., 
                 draft: Optional[bool] = ..., 
                 metadata: Optional[dict[str, str]] = ..., 
-                target: Optional[EdgeAgentTarget] = ..., 
+                target: Optional[str] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
@@ -24821,7 +24805,6 @@ namespace azure.ai.projects.operations
                 body: JSON, 
                 *, 
                 content_type: str = "application/json", 
-                target: Optional[EdgeAgentTarget] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
@@ -24832,7 +24815,6 @@ namespace azure.ai.projects.operations
                 body: IO[bytes], 
                 *, 
                 content_type: str = "application/json", 
-                target: Optional[EdgeAgentTarget] = ..., 
                 **kwargs: Any
             ) -> AgentVersionDetails: ...
 
